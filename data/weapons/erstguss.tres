@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://player/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="2"]
+
+[sub_resource type="Resource" id="light_1"]
+script = ExtResource("2")
+display_name = "Leicht 1"
+windup = 0.28
+active = 0.13
+recovery = 0.36
+damage = 12.0
+posture_damage = 10.0
+stamina_cost = 18.0
+reach = 2.7
+start_angle = -95.0
+end_angle = 80.0
+lunge = 0.7
+hitstop = 0.05
+shake = 0.22
+
+[sub_resource type="Resource" id="light_2"]
+script = ExtResource("2")
+display_name = "Leicht 2"
+windup = 0.28
+active = 0.13
+recovery = 0.36
+damage = 12.0
+posture_damage = 10.0
+stamina_cost = 18.0
+reach = 2.7
+start_angle = 95.0
+end_angle = -80.0
+lunge = 0.7
+hitstop = 0.05
+shake = 0.22
+
+[sub_resource type="Resource" id="light_3"]
+script = ExtResource("2")
+display_name = "Leicht 3"
+windup = 0.28
+active = 0.17
+recovery = 0.52
+damage = 18.0
+posture_damage = 16.0
+stamina_cost = 18.0
+reach = 2.9
+start_angle = -130.0
+end_angle = 130.0
+lunge = 1.1
+knockback = 3.5
+hitstop = 0.05
+shake = 0.32
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("2")
+display_name = "Schwer"
+style = 1
+windup = 0.46
+active = 0.1
+recovery = 0.62
+damage = 30.0
+posture_damage = 32.0
+stamina_cost = 32.0
+reach = 3.1
+start_angle = -32.0
+end_angle = 32.0
+lunge = 1.0
+knockback = 4.0
+hitstop = 0.1
+shake = 0.6
+
+[sub_resource type="Resource" id="critical"]
+script = ExtResource("2")
+display_name = "Glockenschlag"
+style = 1
+windup = 0.55
+active = 0.1
+recovery = 0.55
+damage = 65.0
+posture_damage = 0.0
+reach = 3.4
+start_angle = -30.0
+end_angle = 30.0
+lunge = 0.0
+knockback = 6.0
+hitstop = 0.16
+shake = 1.0
+
+[resource]
+script = ExtResource("1")
+display_name = "Erstguss"
+light_combo = Array[ExtResource("2")]([SubResource("light_1"), SubResource("light_2"), SubResource("light_3")])
+heavy = SubResource("heavy")
+critical = SubResource("critical")

@@ -1,0 +1,223 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1"]
+[ext_resource type="Script" path="res://vfx/character_rig.gd" id="2"]
+[ext_resource type="Script" path="res://combat/hurtbox.gd" id="3"]
+[ext_resource type="Script" path="res://vfx/sword_trail.gd" id="4"]
+[ext_resource type="Script" path="res://player/player_input.gd" id="5"]
+[ext_resource type="Resource" path="res://data/player_stats.tres" id="6"]
+[ext_resource type="Resource" path="res://data/weapons/erstguss.tres" id="7"]
+[ext_resource type="Shader" path="res://vfx/shader/emaille.gdshader" id="8"]
+
+[sub_resource type="CylinderShape3D" id="shape"]
+height = 1.7
+radius = 0.38
+
+[sub_resource type="ShaderMaterial" id="kupfer"]
+shader = ExtResource("8")
+shader_parameter/base_color = Color(0.8, 0.42, 0.22, 1)
+shader_parameter/metal = 0.5
+shader_parameter/rim_strength = 0.6
+
+[sub_resource type="ShaderMaterial" id="petrol"]
+shader = ExtResource("8")
+shader_parameter/base_color = Color(0.05, 0.33, 0.36, 1)
+
+[sub_resource type="ShaderMaterial" id="knochen"]
+shader = ExtResource("8")
+shader_parameter/base_color = Color(0.86, 0.8, 0.7, 1)
+
+[sub_resource type="ShaderMaterial" id="violett"]
+shader = ExtResource("8")
+shader_parameter/base_color = Color(0.13, 0.08, 0.2, 1)
+
+[sub_resource type="ShaderMaterial" id="klinge"]
+shader = ExtResource("8")
+shader_parameter/base_color = Color(0.62, 0.57, 0.52, 1)
+shader_parameter/metal = 0.4
+shader_parameter/rim_strength = 0.7
+
+[sub_resource type="ShaderMaterial" id="schneide"]
+shader = ExtResource("8")
+shader_parameter/base_color = Color(1, 0.72, 0.36, 1)
+shader_parameter/glow = 1.3
+
+[sub_resource type="CylinderMesh" id="m_mantel"]
+top_radius = 0.2
+bottom_radius = 0.46
+height = 1.0
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="m_saum"]
+inner_radius = 0.43
+outer_radius = 0.49
+
+[sub_resource type="TorusMesh" id="m_guertel"]
+inner_radius = 0.25
+outer_radius = 0.31
+
+[sub_resource type="CylinderMesh" id="m_schulter"]
+top_radius = 0.14
+bottom_radius = 0.33
+height = 0.26
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="m_kragen"]
+inner_radius = 0.12
+outer_radius = 0.18
+
+[sub_resource type="SphereMesh" id="m_kopf"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereMesh" id="m_haar"]
+radius = 0.225
+height = 0.45
+
+[sub_resource type="CylinderMesh" id="m_zopf"]
+top_radius = 0.09
+bottom_radius = 0.03
+height = 0.55
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="m_griff"]
+size = Vector3(0.06, 0.06, 0.5)
+
+[sub_resource type="SphereMesh" id="m_knauf"]
+radius = 0.075
+height = 0.15
+
+[sub_resource type="BoxMesh" id="m_parier"]
+size = Vector3(0.62, 0.09, 0.1)
+
+[sub_resource type="BoxMesh" id="m_klinge"]
+size = Vector3(0.28, 0.07, 1.6)
+
+[sub_resource type="BoxMesh" id="m_schneide"]
+size = Vector3(0.035, 0.08, 1.6)
+
+[sub_resource type="PrismMesh" id="m_spitze"]
+size = Vector3(0.335, 0.3, 0.07)
+
+[sub_resource type="SphereMesh" id="m_hand"]
+radius = 0.085
+height = 0.17
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("input")]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1")
+stats = ExtResource("6")
+weapon = ExtResource("7")
+input = NodePath("Input")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.85, 0)
+shape = SubResource("shape")
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="Hurtbox" type="Node3D" parent="."]
+script = ExtResource("3")
+team = 0
+radius = 0.38
+
+[node name="Rig" type="Node3D" parent="." node_paths=PackedStringArray("trail")]
+script = ExtResource("2")
+trail = NodePath("SwordTrail")
+
+[node name="Body" type="Node3D" parent="Rig"]
+
+[node name="Mantel" type="MeshInstance3D" parent="Rig/Body"]
+mesh = SubResource("m_mantel")
+material_override = SubResource("petrol")
+position = Vector3(0, 0.55, 0)
+
+[node name="Saum" type="MeshInstance3D" parent="Rig/Body"]
+mesh = SubResource("m_saum")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0.08, 0)
+
+[node name="Guertel" type="MeshInstance3D" parent="Rig/Body"]
+mesh = SubResource("m_guertel")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0.78, 0)
+
+[node name="Schultern" type="MeshInstance3D" parent="Rig/Body"]
+mesh = SubResource("m_schulter")
+material_override = SubResource("violett")
+position = Vector3(0, 1.13, 0)
+
+[node name="Kragen" type="MeshInstance3D" parent="Rig/Body"]
+mesh = SubResource("m_kragen")
+material_override = SubResource("kupfer")
+position = Vector3(0, 1.26, 0)
+
+[node name="Kopf" type="MeshInstance3D" parent="Rig/Body"]
+mesh = SubResource("m_kopf")
+material_override = SubResource("knochen")
+position = Vector3(0, 1.44, -0.02)
+
+[node name="Haar" type="MeshInstance3D" parent="Rig/Body"]
+mesh = SubResource("m_haar")
+material_override = SubResource("kupfer")
+position = Vector3(0, 1.49, 0.05)
+
+[node name="Zopf" type="MeshInstance3D" parent="Rig/Body"]
+mesh = SubResource("m_zopf")
+material_override = SubResource("kupfer")
+position = Vector3(0, 1.28, 0.27)
+rotation = Vector3(-0.35, 0, 0)
+
+[node name="WeaponPivot" type="Node3D" parent="Rig"]
+position = Vector3(0, 1.0, 0)
+
+[node name="Griff" type="MeshInstance3D" parent="Rig/WeaponPivot"]
+mesh = SubResource("m_griff")
+material_override = SubResource("violett")
+position = Vector3(0, 0, -0.42)
+
+[node name="Knauf" type="MeshInstance3D" parent="Rig/WeaponPivot"]
+mesh = SubResource("m_knauf")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0, -0.15)
+
+[node name="Parier" type="MeshInstance3D" parent="Rig/WeaponPivot"]
+mesh = SubResource("m_parier")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0, -0.7)
+
+[node name="Klinge" type="MeshInstance3D" parent="Rig/WeaponPivot"]
+mesh = SubResource("m_klinge")
+material_override = SubResource("klinge")
+position = Vector3(0, 0, -1.55)
+
+[node name="SchneideL" type="MeshInstance3D" parent="Rig/WeaponPivot"]
+mesh = SubResource("m_schneide")
+material_override = SubResource("schneide")
+position = Vector3(-0.15, 0, -1.55)
+
+[node name="SchneideR" type="MeshInstance3D" parent="Rig/WeaponPivot"]
+mesh = SubResource("m_schneide")
+material_override = SubResource("schneide")
+position = Vector3(0.15, 0, -1.55)
+
+[node name="Spitze" type="MeshInstance3D" parent="Rig/WeaponPivot"]
+mesh = SubResource("m_spitze")
+material_override = SubResource("klinge")
+position = Vector3(0, 0, -2.5)
+rotation = Vector3(-1.5708, 0, 0)
+
+[node name="HandL" type="MeshInstance3D" parent="Rig/WeaponPivot"]
+mesh = SubResource("m_hand")
+material_override = SubResource("knochen")
+position = Vector3(0, 0, -0.3)
+
+[node name="HandR" type="MeshInstance3D" parent="Rig/WeaponPivot"]
+mesh = SubResource("m_hand")
+material_override = SubResource("knochen")
+position = Vector3(0, 0, -0.54)
+
+[node name="SwordTrail" type="MeshInstance3D" parent="Rig"]
+script = ExtResource("4")

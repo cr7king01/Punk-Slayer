@@ -1,0 +1,298 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://rooms/testraum.gd" id="1"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://enemies/schlackenknecht/schlackenknecht.tscn" id="3"]
+[ext_resource type="Script" path="res://vfx/camera_rig.gd" id="4"]
+[ext_resource type="Script" path="res://ui/hud.gd" id="5"]
+[ext_resource type="Script" path="res://ui/test_menu.gd" id="6"]
+[ext_resource type="Shader" path="res://vfx/shader/bodenglas.gdshader" id="7"]
+[ext_resource type="Shader" path="res://vfx/shader/emaille.gdshader" id="8"]
+
+[sub_resource type="Environment" id="umgebung"]
+background_mode = 1
+background_color = Color(0.03, 0.02, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.52, 0.72, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.05
+glow_hdr_threshold = 1.0
+
+[sub_resource type="ShaderMaterial" id="boden"]
+shader = ExtResource("7")
+
+[sub_resource type="ShaderMaterial" id="wand"]
+shader = ExtResource("8")
+shader_parameter/base_color = Color(0.09, 0.07, 0.15, 1)
+shader_parameter/rim_strength = 0.08
+
+[sub_resource type="ShaderMaterial" id="kupfer"]
+shader = ExtResource("8")
+shader_parameter/base_color = Color(0.45, 0.25, 0.15, 1)
+shader_parameter/metal = 0.5
+
+[sub_resource type="ShaderMaterial" id="petrol"]
+shader_parameter/rim_strength = 0.08
+shader_parameter/gloss_roughness = 0.6
+shader = ExtResource("8")
+shader_parameter/base_color = Color(0.04, 0.2, 0.23, 1)
+
+[sub_resource type="BoxMesh" id="m_boden"]
+size = Vector3(26, 0.4, 26)
+
+[sub_resource type="BoxShape3D" id="s_boden"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxShape3D" id="s_wand"]
+size = Vector3(28, 4, 1)
+
+[sub_resource type="BoxMesh" id="m_wand"]
+size = Vector3(27, 3, 1)
+
+[sub_resource type="BoxMesh" id="m_leiste"]
+size = Vector3(27.1, 0.14, 1.1)
+
+[sub_resource type="BoxMesh" id="m_kante"]
+size = Vector3(27, 0.35, 1)
+
+[sub_resource type="CylinderShape3D" id="s_saeule"]
+height = 4.0
+radius = 0.75
+
+[sub_resource type="CylinderMesh" id="m_saeule"]
+top_radius = 0.55
+bottom_radius = 0.7
+height = 3.4
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="m_ring"]
+inner_radius = 0.6
+outer_radius = 0.8
+
+[node name="Testraum" type="Node3D"]
+script = ExtResource("1")
+enemy_scene = ExtResource("3")
+
+[node name="Umgebung" type="WorldEnvironment" parent="."]
+environment = SubResource("umgebung")
+
+[node name="Licht" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.95, 0.25, 0)
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 1.15
+shadow_enabled = true
+directional_shadow_max_distance = 70.0
+
+[node name="Boden" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Boden"]
+mesh = SubResource("m_boden")
+material_override = SubResource("boden")
+position = Vector3(0, -0.2, 0)
+
+[node name="Form" type="CollisionShape3D" parent="Boden"]
+position = Vector3(0, -0.5, 0)
+shape = SubResource("s_boden")
+
+[node name="WandNord" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, -13.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="Form" type="CollisionShape3D" parent="WandNord"]
+position = Vector3(0, 2, 0)
+shape = SubResource("s_wand")
+
+[node name="Mesh" type="MeshInstance3D" parent="WandNord"]
+mesh = SubResource("m_wand")
+material_override = SubResource("wand")
+position = Vector3(0, 1.5, 0)
+
+[node name="Leiste" type="MeshInstance3D" parent="WandNord"]
+mesh = SubResource("m_leiste")
+material_override = SubResource("kupfer")
+position = Vector3(0, 3, 0)
+
+[node name="WandWest" type="StaticBody3D" parent="."]
+position = Vector3(-13.5, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Form" type="CollisionShape3D" parent="WandWest"]
+position = Vector3(0, 2, 0)
+shape = SubResource("s_wand")
+
+[node name="Mesh" type="MeshInstance3D" parent="WandWest"]
+mesh = SubResource("m_wand")
+material_override = SubResource("wand")
+position = Vector3(0, 1.5, 0)
+
+[node name="Leiste" type="MeshInstance3D" parent="WandWest"]
+mesh = SubResource("m_leiste")
+material_override = SubResource("kupfer")
+position = Vector3(0, 3, 0)
+
+[node name="WandSued" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, 13.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="Form" type="CollisionShape3D" parent="WandSued"]
+position = Vector3(0, 2, 0)
+shape = SubResource("s_wand")
+
+[node name="Mesh" type="MeshInstance3D" parent="WandSued"]
+mesh = SubResource("m_kante")
+material_override = SubResource("wand")
+position = Vector3(0, 0.17, 0)
+
+[node name="Leiste" type="MeshInstance3D" parent="WandSued"]
+mesh = SubResource("m_leiste")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0.35, 0)
+
+[node name="WandOst" type="StaticBody3D" parent="."]
+position = Vector3(13.5, 0, 0)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Form" type="CollisionShape3D" parent="WandOst"]
+position = Vector3(0, 2, 0)
+shape = SubResource("s_wand")
+
+[node name="Mesh" type="MeshInstance3D" parent="WandOst"]
+mesh = SubResource("m_kante")
+material_override = SubResource("wand")
+position = Vector3(0, 0.17, 0)
+
+[node name="Leiste" type="MeshInstance3D" parent="WandOst"]
+mesh = SubResource("m_leiste")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0.35, 0)
+
+[node name="Saeule1" type="StaticBody3D" parent="."]
+position = Vector3(-9, 0, -9)
+
+[node name="Form" type="CollisionShape3D" parent="Saeule1"]
+position = Vector3(0, 2, 0)
+shape = SubResource("s_saeule")
+
+[node name="Mesh" type="MeshInstance3D" parent="Saeule1"]
+mesh = SubResource("m_saeule")
+material_override = SubResource("petrol")
+position = Vector3(0, 1.7, 0)
+
+[node name="RingUnten" type="MeshInstance3D" parent="Saeule1"]
+mesh = SubResource("m_ring")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0.15, 0)
+
+[node name="RingOben" type="MeshInstance3D" parent="Saeule1"]
+mesh = SubResource("m_ring")
+material_override = SubResource("kupfer")
+position = Vector3(0, 3.3, 0)
+
+[node name="Saeule2" type="StaticBody3D" parent="."]
+position = Vector3(9, 0, -9)
+
+[node name="Form" type="CollisionShape3D" parent="Saeule2"]
+position = Vector3(0, 2, 0)
+shape = SubResource("s_saeule")
+
+[node name="Mesh" type="MeshInstance3D" parent="Saeule2"]
+mesh = SubResource("m_saeule")
+material_override = SubResource("petrol")
+position = Vector3(0, 1.7, 0)
+
+[node name="RingUnten" type="MeshInstance3D" parent="Saeule2"]
+mesh = SubResource("m_ring")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0.15, 0)
+
+[node name="RingOben" type="MeshInstance3D" parent="Saeule2"]
+mesh = SubResource("m_ring")
+material_override = SubResource("kupfer")
+position = Vector3(0, 3.3, 0)
+
+[node name="Saeule3" type="StaticBody3D" parent="."]
+position = Vector3(-9, 0, 9)
+
+[node name="Form" type="CollisionShape3D" parent="Saeule3"]
+position = Vector3(0, 2, 0)
+shape = SubResource("s_saeule")
+
+[node name="Mesh" type="MeshInstance3D" parent="Saeule3"]
+mesh = SubResource("m_saeule")
+material_override = SubResource("petrol")
+position = Vector3(0, 1.7, 0)
+
+[node name="RingUnten" type="MeshInstance3D" parent="Saeule3"]
+mesh = SubResource("m_ring")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0.15, 0)
+
+[node name="RingOben" type="MeshInstance3D" parent="Saeule3"]
+mesh = SubResource("m_ring")
+material_override = SubResource("kupfer")
+position = Vector3(0, 3.3, 0)
+
+[node name="Saeule4" type="StaticBody3D" parent="."]
+position = Vector3(9, 0, 9)
+
+[node name="Form" type="CollisionShape3D" parent="Saeule4"]
+position = Vector3(0, 2, 0)
+shape = SubResource("s_saeule")
+
+[node name="Mesh" type="MeshInstance3D" parent="Saeule4"]
+mesh = SubResource("m_saeule")
+material_override = SubResource("petrol")
+position = Vector3(0, 1.7, 0)
+
+[node name="RingUnten" type="MeshInstance3D" parent="Saeule4"]
+mesh = SubResource("m_ring")
+material_override = SubResource("kupfer")
+position = Vector3(0, 0.15, 0)
+
+[node name="RingOben" type="MeshInstance3D" parent="Saeule4"]
+mesh = SubResource("m_ring")
+material_override = SubResource("kupfer")
+position = Vector3(0, 3.3, 0)
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.02, 4)
+
+[node name="EnemySpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.02, -2.5)
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0.02, 4)
+
+[node name="CameraRig" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("4")
+rotation = Vector3(-0.66323, 0.7854, 0)
+target = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+position = Vector3(0, 0, 30)
+projection = 1
+current = true
+size = 11.0
+far = 90.0
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="Hud" type="Control" parent="Ui" node_paths=PackedStringArray("player")]
+script = ExtResource("5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+player = NodePath("../../Player")
+
+[node name="TestMenu" type="CanvasLayer" parent="."]
+script = ExtResource("6")
+
+[node name="EnemyTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="PlayerTimer" type="Timer" parent="."]
+one_shot = true

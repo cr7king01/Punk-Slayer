@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://enemies/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://combat/attack_data.gd" id="2"]
+
+[sub_resource type="Resource" id="sweep"]
+script = ExtResource("2")
+display_name = "Querschlag"
+windup = 0.65
+active = 0.14
+recovery = 0.75
+damage = 18.0
+block_cost = 24.0
+reach = 3.0
+start_angle = -80.0
+end_angle = 80.0
+lunge = 0.8
+knockback = 4.0
+hitstop = 0.06
+shake = 0.45
+
+[sub_resource type="Resource" id="double_b"]
+script = ExtResource("2")
+display_name = "Doppelschlag 2"
+windup = 0.5
+active = 0.14
+recovery = 0.95
+damage = 20.0
+block_cost = 28.0
+reach = 3.1
+start_angle = 80.0
+end_angle = -80.0
+lunge = 1.0
+knockback = 5.0
+hitstop = 0.06
+shake = 0.5
+
+[sub_resource type="Resource" id="double_a"]
+script = ExtResource("2")
+display_name = "Doppelschlag 1"
+windup = 0.55
+active = 0.14
+recovery = 0.12
+damage = 14.0
+block_cost = 20.0
+reach = 3.0
+start_angle = -80.0
+end_angle = 80.0
+lunge = 0.8
+knockback = 2.0
+hitstop = 0.05
+shake = 0.35
+follow_up = SubResource("double_b")
+
+[sub_resource type="Resource" id="overhead"]
+script = ExtResource("2")
+display_name = "Verzögerter Hammer"
+style = 1
+windup = 1.15
+active = 0.1
+recovery = 1.05
+damage = 32.0
+block_cost = 48.0
+reach = 3.7
+start_angle = -24.0
+end_angle = 24.0
+lunge = 1.0
+knockback = 7.0
+hitstop = 0.08
+shake = 0.75
+
+[resource]
+script = ExtResource("1")
+display_name = "Schlackenknecht"
+attacks = Array[ExtResource("2")]([SubResource("sweep"), SubResource("double_a"), SubResource("overhead")])
